@@ -1,292 +1,463 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1177141964737463');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1177141964737463&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
-
-
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Official Study Hub - Gotam Jha</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zeks Pay Academy | P2P & Digital Asset Literacy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Meta Pixel Code (Replace YOUR_PIXEL_ID with your active Pixel ID) -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', 'YOUR_PIXEL_ID');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1" />
+  </noscript>
+  <!-- End Meta Pixel Code -->
+
   <style>
+    :root {
+      --bg-dark: #0c0907;
+      --card-bg: #17120e;
+      --border-subtle: rgba(255, 138, 0, 0.22);
+      --orange-primary: #ff7a00;
+      --orange-bright: #ff9d2e;
+      --gold-accent: #f5b942;
+      --text-main: #ffffff;
+      --text-muted: #b8aea6;
+    }
+
     * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      box-sizing: border-box;
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      background-color: #0b111e;
-      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top center, #2d1606 0%, var(--bg-dark) 58%);
+      color: var(--text-main);
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      align-items: center;
-      padding: 20px 16px;
+      padding: 18px 14px 28px;
     }
 
-    /* Main Container Card */
-    .card {
-      background: linear-gradient(180deg, #121929 0%, #0d1424 100%);
-      border: 1px solid #1e293b;
-      border-radius: 28px;
+    .container {
       width: 100%;
-      max-width: 380px;
-      padding: 32px 20px 28px;
-      text-align: center;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
-      position: relative;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    /* Top Badge */
-    .top-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      border: 1px solid #7c5826;
-      background: rgba(30, 24, 16, 0.6);
-      color: #e5b364;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 24px;
-    }
-
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      background-color: #22c55e;
-      border-radius: 50%;
-      box-shadow: 0 0 8px #22c55e;
-    }
-
-    /* Profile Avatar Section */
-    .avatar-wrapper {
-      position: relative;
-      width: 108px;
-      height: 108px;
-      margin: 0 auto 16px;
-    }
-
-    .avatar-img {
-      width: 100%;
-      height: 100%;
-      border-radius: 22px;
-      object-fit: cover;
-      border: 2px solid #334155;
-      display: block;
-      background-color: #1e293b;
-    }
-
-    /* Verified Badge */
-    .verified-badge {
-      position: absolute;
-      bottom: -6px;
-      right: -6px;
-      width: 26px;
-      height: 26px;
-      background: #0284c7;
-      border-radius: 50%;
-      border: 2px solid #0f172a;
+    /* Header */
+    .brand-header {
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      gap: 12px;
+      padding-top: 4px;
     }
 
-    .verified-badge svg {
-      width: 14px;
-      height: 14px;
+    .logo-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--orange-bright), #e65c00);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(255, 122, 0, 0.35);
+    }
+
+    .logo-box svg {
+      width: 26px;
+      height: 26px;
       fill: #ffffff;
     }
 
-    /* Titles */
-    .mentor-title {
-      color: #f59e0b;
-      font-size: 13.5px;
-      font-weight: 600;
-      letter-spacing: 0.2px;
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
+
+    .brand-title span {
+      color: var(--orange-primary);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      letter-spacing: 2.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255, 122, 0, 0.14) 0%, var(--card-bg) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 22px 18px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 122, 0, 0.16);
+      border: 1px solid rgba(255, 157, 46, 0.35);
+      color: var(--gold-accent);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
       margin-bottom: 12px;
     }
 
-    .main-heading {
-      font-size: 20px;
-      line-height: 1.35;
+    .hero-card h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: 10px;
+    }
+
+    .hero-card h1 span {
+      background: linear-gradient(90deg, var(--orange-bright), var(--gold-accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Educational Comparison Box (Inspired by Image) */
+    .compare-box {
+      background: #120e0a;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .compare-label {
+      text-align: center;
+      font-size: 0.75rem;
       font-weight: 700;
-      color: #f8fafc;
-      margin-bottom: 20px;
-      padding: 0 4px;
+      color: var(--gold-accent);
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
     }
 
-    /* Pill Badges */
-    .pill-container {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-
-    .pill {
-      display: inline-flex;
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      gap: 6px;
-      background: #151f32;
-      border: 1px solid #1e2d4a;
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 500;
-      color: #cbd5e1;
+      gap: 8px;
     }
 
-    .pill svg {
-      width: 14px;
-      height: 14px;
+    .rate-pill {
+      background: linear-gradient(135deg, #241911, #1a120c);
+      border: 1px solid rgba(255, 157, 46, 0.25);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .rate-pill small {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+      text-transform: uppercase;
+    }
+
+    .rate-pill strong {
+      font-size: 0.95rem;
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .vs-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--orange-primary), #d95300);
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 12px rgba(255, 122, 0, 0.45);
+    }
+
+    /* Syllabus / Learning Modules */
+    .modules-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modules-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .module-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .module-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: rgba(255, 122, 0, 0.18);
+      color: var(--orange-bright);
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
+      margin-top: 1px;
     }
 
-    /* CTA Button */
+    .module-text h3 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .module-text p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+
+    .trust-item {
+      background: rgba(255, 122, 0, 0.08);
+      border: 1px solid rgba(255, 122, 0, 0.18);
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #f3e8df;
+    }
+
+    /* CTA & Countdown */
+    .cta-section {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
     .cta-btn {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       width: 100%;
-      padding: 15px 20px;
+      padding: 16px 20px;
       border-radius: 14px;
-      background: linear-gradient(180deg, #38bdf8 0%, #2563eb 100%);
-      color: #ffffff;
-      font-size: 16px;
-      font-weight: 700;
+      background: linear-gradient(90deg, var(--orange-primary), var(--gold-accent));
+      color: #140b02;
+      font-size: 1rem;
+      font-weight: 800;
       text-decoration: none;
-      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.4);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(255, 122, 0, 0.4);
+      transition: transform 0.15s ease;
     }
 
     .cta-btn:active {
       transform: scale(0.98);
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
     }
 
-    .cta-btn svg {
-      width: 22px;
-      height: 22px;
-      fill: #ffffff;
+    .redirect-timer {
+      font-size: 0.8rem;
+      color: var(--gold-accent);
+      font-weight: 600;
     }
 
-    /* Footer Guarantee */
-    .footer-note {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 18px;
-      font-size: 12px;
-      color: #64748b;
-      font-weight: 500;
+    /* Meta Compliance Disclaimer & Footer */
+    .disclaimer {
+      font-size: 0.7rem;
+      color: #8c827a;
+      text-align: center;
+      line-height: 1.45;
+      padding: 6px 4px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .footer-note svg {
-      width: 14px;
-      height: 14px;
-      fill: #22c55e;
+    .agency-credit {
+      text-align: center;
+      font-size: 0.72rem;
+      color: #9e938a;
+      margin-top: 4px;
+    }
+
+    .agency-credit a {
+      color: var(--orange-bright);
+      text-decoration: none;
+      font-weight: 700;
     }
   </style>
 </head>
 <body>
-
-  <div class="card">
-    <!-- Top Pill Badge -->
-    <div class="top-badge">
-      <span class="status-dot"></span>
-      OFFICIAL STUDY HUB
-    </div>
-
-    <!-- ==================== PROFILE IMAGE SECTION ==================== -->
-    <!-- GitHub par apni image upload karke uska naam profile.png rakh dein, ya niche src change karein -->
-    <div class="avatar-wrapper">
-      <img src="gautamm.jpeg" alt="Profile" class="avatar-img" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80'">
-      
-      <!-- Verified Tick Badge -->
-      <div class="verified-badge">
+  <main class="container">
+    <!-- Brand Header -->
+    <header class="brand-header">
+      <div class="logo-box" aria-hidden="true">
         <svg viewBox="0 0 24 24">
-          <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+          <path d="M21 7H5a2 2 0 0 1 0-4h14v2H5v1h16a1 1 0 0 1 1 1v11a2 2 0 0 1-2 2H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h14a1 1 0 0 1 1 1v3zm-3 5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/>
         </svg>
       </div>
+      <div>
+        <div class="brand-title">ZEKS <span>PAY</span></div>
+        <div class="brand-sub">Learning & Literacy Hub</div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-card">
+      <span class="badge">FREE EDUCATIONAL COMMUNITY</span>
+      <h1>Master <span>P2P Exchange</span> & Digital Asset Basics</h1>
+      <p>Understand how OTC vs. P2P market pricing, liquidity spreads, and safe digital wallet transfers work in real-world markets.</p>
+    </section>
+
+    <!-- Educational Concept Comparison -->
+    <section class="compare-box">
+      <div class="compare-label">Core Study Module: Market Spreads</div>
+      <div class="compare-grid">
+        <div class="rate-pill">
+          <small>Standard OTC</small>
+          <strong>Base Liquidity</strong>
+        </div>
+        <div class="vs-circle">VS</div>
+        <div class="rate-pill">
+          <small>P2P Desk</small>
+          <strong>Spread Mechanics</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- Study Topics -->
+    <section class="modules-card">
+      <div class="modules-title">What You Will Learn Inside:</div>
+
+      <div class="module-item">
+        <div class="module-icon">01</div>
+        <div class="module-text">
+          <h3>OTC vs. P2P Pricing Concepts</h3>
+          <p>How regional demand, liquidity depth, and settlement speed influence stablecoin price differences.</p>
+        </div>
+      </div>
+
+      <div class="module-item">
+        <div class="module-icon">02</div>
+        <div class="module-text">
+          <h3>Safe P2P Verification Practices</h3>
+          <p>Step-by-step checklist for escrow safety, counterparty verification, and avoiding common transfer mistakes.</p>
+        </div>
+      </div>
+
+      <div class="module-item">
+        <div class="module-icon">03</div>
+        <div class="module-text">
+          <h3>Wallet & Settlement Basics</h3>
+          <p>Understanding network fees, transaction hashes, and transparent record-keeping for beginners.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Indicators -->
+    <section class="trust-strip">
+      <div class="trust-item">Verified Study Notes</div>
+      <div class="trust-item">Beginner Friendly</div>
+      <div class="trust-item">24/7 Community</div>
+    </section>
+
+    <!-- CTA & Auto-Redirect -->
+    <section class="cta-section">
+      <a id="telegramBtn" href="https://t.me/YOUR_TELEGRAM_LINK" class="cta-btn" onclick="if(typeof fbq==='function'){fbq('track','Lead');}">
+        Join Free Study Channel
+      </a>
+      <div class="redirect-timer">
+        Redirecting to learning channel in <span id="countdown">5</span>s...
+      </div>
+    </section>
+
+    <!-- Educational Disclaimer -->
+    <footer class="disclaimer">
+      <strong>Educational Disclaimer:</strong> This community is strictly for informational and financial literacy purposes. Digital assets and P2P markets involve market volatility and regulatory considerations. We do not provide financial advice, investment management, or guaranteed returns.
+    </footer>
+
+    <div class="agency-credit">
+      Ads & Funnel Managed by <a href="https://t.me/+IabhBO_zeSc0Yjk9" target="_blank" rel="noopener">AdScale</a>
     </div>
-    <!-- ============================================================== -->
+  </main>
 
-    <!-- Subtitle & Title -->
-    <div class="mentor-title">Gotam Jha &bull; Educator &amp; Mentor</div>
-    <h1 class="main-heading">Daily Free Study Notes, PDFs &amp; Exam Updates</h1>
+  <script>
+    (function () {
+      const targetUrl = "https://t.me/YOUR_TELEGRAM_LINK"; // Replace with your Telegram invite URL
+      let seconds = 5;
+      const countdownEl = document.getElementById("countdown");
+      const ctaBtn = document.getElementById("telegramBtn");
+      ctaBtn.href = targetUrl;
 
-    <!-- Feature Pills -->
-    <div class="pill-container">
-      <div class="pill">
-        <svg fill="none" stroke="#38bdf8" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-        </svg>
-        Handwritten PDFs
-      </div>
-
-      <div class="pill">
-        <svg fill="none" stroke="#fbbf24" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
-        </svg>
-        Daily Quizzes
-      </div>
-
-      <div class="pill">
-        <svg fill="none" stroke="#4ade80" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
-        </svg>
-        Exam Alerts
-      </div>
-    </div>
-
-    <!-- Telegram CTA Button -->
-    <a href="https://t.me/+GTSuDH43HV80Nzk1" class="cta-btn" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/>
-      </svg>
-      Join Telegram Channel
-    </a>
-
-    <!-- Trust Footer -->
-    <div class="footer-note">
-      <svg viewBox="0 0 24 24">
-        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
-      </svg>
-      100% Free Educational Resources
-    </div>
-  </div>
-
+      const timer = setInterval(() => {
+        seconds--;
+        if (countdownEl) countdownEl.textContent = seconds;
+        if (seconds <= 0) {
+          clearInterval(timer);
+          if (typeof fbq === "function") {
+            fbq("track", "Lead");
+          }
+          window.location.href = targetUrl;
+        }
+      }, 1000);
+    })();
+  </script>
 </body>
 </html>
